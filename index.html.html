@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dr. Cláudio Costa Cardoso — Medicina de Família, Dermatologia e Nutrologia. Atendimento humanizado em Ulianópolis, Açailândia e Dom Eliseu.">
+<meta name="theme-color" content="#0A1A30">
+<title>Dr. Cláudio Costa Cardoso · Medicina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-deep: #07152B;
+    --navy: #0B1F3A;
+    --navy-mid: #142B4F;
+    --navy-light: #1E3B65;
+    --blue: #2D7DD2;
+    --gold: #C8A96E;
+    --gold-light: #E4C98B;
+    --gold-deep: #9C8048;
+    --ivory: #F5F1E8;
+    --white: #F5F7FA;
+    --grey: #8A9BB0;
+    --grey-dim: #5C6F87;
+    --card-bg: rgba(255,255,255,0.035);
+    --card-bg-hover: rgba(255,255,255,0.06);
+    --card-border: rgba(200,169,110,0.18);
+    --card-border-hover: rgba(200,169,110,0.42);
+    --shadow-1: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px -12px rgba(0,0,0,0.6);
+    --shadow-photo: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,110,0.22);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background-color: var(--navy-deep);
+    color: var(--white);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--navy-deep);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(45,125,210,0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 100% 100%, rgba(200,169,110,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 0% 60%, rgba(20,43,79,0.6) 0%, transparent 70%);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.66 0 0 0 0 0.43 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .container {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 22px 56px;
+    position: relative;
+  }
+
+  /* ─── TOP META BAR ─── */
+  .meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--grey-dim);
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  /* CORREÇÃO: removido "Linktree", substituído por símbolo médico */
+  .meta-bar .brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--grey-dim);
+  }
+  .meta-bar .brand svg { width: 13px; height: 13px; color: var(--gold-deep); }
+
+  .meta-bar .mark {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .meta-bar .mark::before { content: '— '; color: var(--gold-deep); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    text-align: center;
+    animation: fadeUp 0.7s 0.05s ease both;
+  }
+
+  .portrait-wrap {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 22px;
+  }
+
+  .portrait-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: conic-gradient(from 140deg,
+      transparent 0deg,
+      rgba(200,169,110,0.55) 60deg,
+      rgba(228,201,139,0.85) 90deg,
+      rgba(200,169,110,0.55) 120deg,
+      transparent 200deg,
+      rgba(45,125,210,0.35) 280deg,
+      transparent 360deg);
+    filter: blur(2px);
+    opacity: 0.9;
+    animation: spin 22s linear infinite;
+  }
+
+  .portrait-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.55);
+    box-shadow: 0 0 0 4px var(--navy-deep), 0 0 0 5px rgba(200,169,110,0.18);
+  }
+
+  .portrait {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--navy-mid);
+    z-index: 1;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .verified-pill {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px 5px 8px;
+    background: var(--navy-deep);
+    border: 1px solid rgba(200,169,110,0.4);
+    border-radius: 999px;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    box-shadow: 0 6px 18px -6px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+  .verified-pill svg { width: 11px; height: 11px; color: var(--gold); }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.15rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  .name .dr {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .specialty-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+  .dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold-deep);
+    flex-shrink: 0;
+  }
+
+  /* ─── CRM CARD ─── */
+  .crm-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin: 16px auto 0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .crm-cell {
+    padding: 9px 16px;
+    text-align: center;
+  }
+  .crm-state {
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--grey-dim);
+  }
+  .crm-num {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+  }
+  .crm-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--card-border);
+    flex-shrink: 0;
+  }
+
+  /* ─── BLOCKQUOTE / FILOSOFIA ─── */
+  .quote {
+    position: relative;
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    text-align: left;
+  }
+  .quote-content {
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: var(--grey);
+    font-style: italic;
+  }
+  /* NOVO: frase de posicionamento em destaque */
+  .philosophy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 7px 13px;
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+  }
+  .philosophy-badge svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
+
+  /* ─── NOVO: CTA PRINCIPAL ─── */
+  .cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--blue) 0%, #1a5fa8 100%);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s, filter 0.25s;
+    box-shadow: 0 8px 24px -8px rgba(45,125,210,0.55);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .cta-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 32px -10px rgba(45,125,210,0.65);
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 32px 0 14px;
+    animation: fadeUp 0.7s 0.08s ease both;
+  }
+  .section-header .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--gold);
+    min-width: 18px;
+  }
+  .section-header .label {
+    font-size: 0.62rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--grey-dim);
+    white-space: nowrap;
+  }
+  .section-header .rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(200,169,110,0.25), transparent);
+  }
+
+  /* ─── SPECIALTIES ─── */
+  .specialties {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .spec-tag {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    transition: background 0.2s, border-color 0.2s;
+    overflow: hidden;
+  }
+  .spec-tag:hover { background: var(--card-bg-hover); border-color: var(--card-border-hover); }
+  .spec-tag[aria-expanded="true"] { border-color: rgba(200,169,110,0.35); background: var(--card-bg-hover); }
+
+  .spec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+  }
+  .spec-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(45,125,210,0.2), rgba(11,31,58,0.4));
+    border: 1px solid rgba(200,169,110,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold-light);
+  }
+  .spec-icon svg { width: 17px; height: 17px; }
+
+  .spec-text { flex: 1; min-width: 0; }
+  .spec-text strong { display: block; font-size: 0.85rem; font-weight: 500; color: #fff; letter-spacing: -0.005em; }
+  .spec-text small { font-size: 0.68rem; color: var(--grey); letter-spacing: 0.04em; }
+
+  .spec-chevron { color: var(--grey-dim); transition: transform 0.3s ease; }
+  .spec-chevron svg { width: 15px; height: 15px; }
+  .spec-tag[aria-expanded="true"] .spec-chevron { transform: rotate(180deg); }
+
+  .spec-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+  .spec-tag[aria-expanded="true"] .spec-body { grid-template-rows: 1fr; }
+  .spec-body-inner { overflow: hidden; }
+  .spec-body-content {
+    padding: 0 14px 14px;
+    border-top: 1px solid rgba(200,169,110,0.12);
+    padding-top: 12px;
+  }
+  .spec-body-content p { font-size: 0.77rem; line-height: 1.6; color: var(--grey); }
+  .spec-body-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .spec-mini-tag {
+    padding: 3px 9px;
+    border-radius: 99px;
+    border: 1px solid rgba(200,169,110,0.22);
+    font-size: 0.63rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    background: rgba(200,169,110,0.07);
+  }
+
+  /* ─── CLINICS ─── */
+  .clinics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.7s 0.12s ease both;
+  }
+
+  .clinic-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 13px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.25s;
+  }
+  .clinic-card::after {
+    content: '';
+    position: absolute;
+    right: -40%; top: -50%;
+    width: 60%; height: 200%;
+    background: linear-gradient(115deg, transparent 40%, rgba(200,169,110,0.07) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  .clinic-card:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-1);
+  }
+  .clinic-card:hover::after { transform: translateX(120%); }
+
+  .clinic-icon {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(45,125,210,0.22), rgba(11,31,58,0.5));
+    border: 1px solid rgba(200,169,110,0.18);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--gold-light);
+  }
+  .clinic-icon svg { width: 19px; height: 19px; }
+  .clinic-info { min-width: 0; flex: 1; }
+  .clinic-name { font-weight: 500; font-size: 0.88rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.005em; }
+  .clinic-location { font-size: 0.7rem; color: var(--grey); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+  .clinic-location svg { width: 9px; height: 9px; color: var(--gold-deep); }
+  .clinic-action { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .clinic-phone { font-size: 0.78rem; color: var(--gold-light); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .clinic-wa { font-size: 0.58rem; color: var(--grey-dim); letter-spacing: 0.18em; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
+  .clinic-wa svg { width: 9px; height: 9px; color: #25D366; }
+
+  /* ─── SOCIAL ─── */
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.25s, filter 0.25s;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+  }
+  .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .social-btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 12px 28px -10px rgba(0,0,0,0.55); }
+  .btn-ig { background: radial-gradient(circle at 30% 110%, #fdd770 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%); }
+  .btn-wa { background: linear-gradient(135deg, #128C7E 0%, #25D366 100%); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 44px;
+    text-align: center;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .footer .crest {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 0.95rem;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .footer .crest::before, .footer .crest::after {
+    content: ''; width: 22px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-deep));
+  }
+  .footer .crest::after { background: linear-gradient(to left, transparent, var(--gold-deep)); }
+  .footer .legal { font-size: 0.66rem; color: var(--grey-dim); letter-spacing: 0.08em; line-height: 1.7; }
+  /* NOVO: CRMs no footer */
+  .footer-crms {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 0.62rem;
+    color: var(--grey-dim);
+    letter-spacing: 0.12em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .container { padding: 22px 16px 44px; }
+    .name { font-size: 1.85rem; }
+    .portrait-wrap { width: 144px; height: 144px; }
+    .social-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── MODAL AGENDAMENTO ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(4, 10, 22, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    animation: none;
+  }
+  .modal-overlay.open {
+    display: flex;
+    animation: overlayIn 0.28s ease both;
+  }
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .modal-sheet {
+    background: var(--navy);
+    border: 1px solid rgba(200,169,110,0.22);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 460px;
+    padding: 0 0 env(safe-area-inset-bottom, 20px);
+    animation: sheetUp 0.32s cubic-bezier(0.22,1,0.36,1) both;
+    box-shadow: 0 -20px 60px -10px rgba(0,0,0,0.7);
+  }
+  @keyframes sheetUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid rgba(200,169,110,0.12);
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #fff;
+  }
+  .modal-subtitle {
+    font-size: 0.68rem;
+    color: var(--grey-dim);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+  .modal-close {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.2);
+    background: rgba(255,255,255,0.04);
+    color: var(--grey);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(200,169,110,0.12); color: var(--gold-light); }
+  .modal-close svg { width: 15px; height: 15px; }
+
+  .modal-body { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+
+  .modal-clinic {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, border-color 0.2s, transform 0.18s;
+  }
+  .modal-clinic:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--card-border-hover);
+    transform: translateY(-1px);
+  }
+  .modal-clinic:active { transform: scale(0.98); }
+
+  .modal-clinic-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(45,125,210,0.25), rgba(11,31,58,0.55));
+    border: 1px solid rgba(200,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold-light);
+  }
+  .modal-clinic-icon svg { width: 20px; height: 20px; }
+
+  .modal-clinic-info { flex: 1; min-width: 0; }
+  .modal-clinic-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .modal-clinic-city {
+    font-size: 0.7rem;
+    color: var(--grey);
+    margin-top: 2px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .modal-clinic-city svg { width: 9px; height: 9px; color: var(--gold-deep); flex-shrink: 0; }
+  .modal-clinic-phone {
+    font-size: 0.75rem;
+    color: var(--grey-dim);
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modal-clinic-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #128C7E, #25D366);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .modal-clinic-cta svg { width: 16px; height: 16px; color: #fff; }
+  .modal-clinic-cta span {
+    font-size: 0.58rem;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="grain"></div>
+
+<main class="container">
+
+  <!-- TOP META — CORRIGIDO: removido "Linktree" -->
+  <div class="meta-bar">
+    <span class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Medicina
+    </span>
+    <span class="mark">Saúde &amp; Cuidado</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="portrait-wrap">
+      <div class="portrait">
+        <!-- Substitua o src pela URL real da foto do Dr. Cláudio -->
+        <img src="data:image/jpeg;base64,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" alt="Retrato do Dr. Cláudio Costa Cardoso, médico, com jaleco branco.">
+      </div>
+      <span class="verified-pill" aria-label="Médico verificado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.6L18 4l.6 3.6L22 9l-1.4 3.4L22 16l-3.4 1.4L18 21l-3.6-.6L12 23l-2.4-2.6L6 21l-.6-3.6L2 16l1.4-3.4L2 9l3.4-1.4L6 4l3.6.6L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        Médico Verificado
+      </span>
+    </div>
+
+    <h1 class="name">
+      <span class="dr">Doutor</span>
+      Cláudio Costa Cardoso
+    </h1>
+
+    <div class="specialty-line">
+      <span>Medicina de Família</span>
+      <span class="dot"></span>
+      <span>Dermatologia</span>
+      <span class="dot"></span>
+      <span>Nutrologia</span>
+    </div>
+
+    <!-- CORRIGIDO: CRM-PA 13800 (era 13600) -->
+    <div class="crm-card" role="group" aria-label="Registros profissionais">
+      <div class="crm-cell">
+        <div class="crm-state">CRM-MA</div>
+        <div class="crm-num">9452 · RQE 5676</div>
+      </div>
+      <div class="crm-divider"></div>
+      <div class="crm-cell">
+        <div class="crm-state">CRM-PA</div>
+        <div class="crm-num">13800 · RQE 9046</div>
+      </div>
+    </div>
+
+    <!-- CORRIGIDO: frase de posicionamento mais forte + filosofia -->
+    <blockquote class="quote">
+      <div class="quote-content">
+        Atendimento humanizado com foco em saúde integral, dermatologia e qualidade de vida — aliado à medicina baseada em evidências e ao cuidado individualizado de cada paciente.
+      </div>
+      <div class="philosophy-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Cada paciente é único. Cada tratamento, também.
+      </div>
+    </blockquote>
+
+    <!-- NOVO: CTA principal em destaque -->
+    <button class="cta-primary" type="button" aria-label="Selecionar local de atendimento" onclick="document.getElementById('modalAgendamento').classList.add('open'); document.body.style.overflow='hidden'">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zM12 20.3a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6zm5-6.6c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/>
+      </svg>
+      Agendar Consulta
+    </button>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <header class="section-header">
+    <span class="num">i.</span>
+    <span class="label">Áreas de Atuação</span>
+    <span class="rule"></span>
+  </header>
+
+  <div class="specialties" id="specialties">
+
+    <button type="button" class="spec-tag" aria-expanded="false" aria-controls="spec-body-1">
+      <div class="spec-head">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/><path d="M12 3v3"/></svg>
+        </div>
+        <div class="spec-text">
+          <strong>Medicina de Família e Comunidade</strong>
+          <small>Cuidado contínuo · todas as idades</small>
+        </div>
+        <span class="spec-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+      <div class="spec-body" id="spec-body-1">
+        <div class="spec-body-inner">
+          <div class="spec-body-content">
+            <p>Atendimento integral e humanizado para pessoas de todas as idades, com foco na prevenção, diagnóstico, tratamento e acompanhamento contínuo da saúde. Avaliação de doenças agudas e crônicas, check-up, saúde mental, promoção da qualidade de vida e cuidado centrado no paciente e na família.</p>
+            <div class="spec-body-tags">
+              <span class="spec-mini-tag">Check-up</span>
+              <span class="spec-mini-tag">Doenças crônicas</span>
+              <span class="spec-mini-tag">Saúde mental</span>
+              <span class="spec-mini-tag">Prevenção</span>
+              <span class="spec-mini-tag">Cuidado familiar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <!-- CORRIGIDO: ícone de dermatologia (pele/corpo, não relógio) -->
+    <button type="button" class="spec-tag" aria-expanded="false" aria-controls="spec-body-2">
+      <div class="spec-head">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div class="spec-text">
+          <strong>Dermatologia</strong>
+          <small>Pele, cabelo e unhas</small>
+        </div>
+        <span class="spec-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+      <div class="spec-body" id="spec-body-2">
+        <div class="spec-body-inner">
+          <div class="spec-body-content">
+            <p>Avaliação, diagnóstico e tratamento clínico das doenças da pele, cabelos e unhas. Atendimento de acne, melasma, manchas, alergias de pele, queda de cabelo, micoses, psoríase, dermatites, rosácea, acompanhamento de sinais/pintas e realização de pequenos procedimentos dermatológicos.</p>
+            <div class="spec-body-tags">
+              <span class="spec-mini-tag">Acne</span>
+              <span class="spec-mini-tag">Melasma &amp; manchas</span>
+              <span class="spec-mini-tag">Queda de cabelo</span>
+              <span class="spec-mini-tag">Psoríase</span>
+              <span class="spec-mini-tag">Rosácea</span>
+              <span class="spec-mini-tag">Sinais &amp; pintas</span>
+              <span class="spec-mini-tag">Micoses</span>
+              <span class="spec-mini-tag">Pequenos procedimentos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <button type="button" class="spec-tag" aria-expanded="false" aria-controls="spec-body-3">
+      <div class="spec-head">
+        <div class="spec-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5c0 3 2 5 2 8s-1 4-1 6a4 4 0 0 0 8 0c0-2-1-3-1-6s2-5 2-8a5 5 0 0 0-5-5z"/></svg>
+        </div>
+        <div class="spec-text">
+          <strong>Nutrologia</strong>
+          <small>Metabolismo &amp; qualidade de vida</small>
+        </div>
+        <span class="spec-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+      <div class="spec-body" id="spec-body-3">
+        <div class="spec-body-inner">
+          <div class="spec-body-content">
+            <p>Acompanhamento voltado à saúde metabólica, composição corporal e qualidade de vida. Atendimento para emagrecimento, hipertrofia muscular, avaliação nutricional, reposição de vitaminas e minerais, resistência insulínica, fadiga, estratégias alimentares individualizadas e promoção de hábitos saudáveis.</p>
+            <div class="spec-body-tags">
+              <span class="spec-mini-tag">Emagrecimento</span>
+              <span class="spec-mini-tag">Hipertrofia</span>
+              <span class="spec-mini-tag">Resistência insulínica</span>
+              <span class="spec-mini-tag">Vitaminas &amp; minerais</span>
+              <span class="spec-mini-tag">Fadiga</span>
+              <span class="spec-mini-tag">Hábitos saudáveis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <!-- LOCAIS DE ATENDIMENTO -->
+  <header class="section-header">
+    <span class="num">ii.</span>
+    <span class="label">Locais de Atendimento</span>
+    <span class="rule"></span>
+  </header>
+
+  <div class="clinics">
+
+    <a class="clinic-card" href="https://wa.me/5591984604574" target="_blank" rel="noopener" aria-label="Agendar em JR Saúde, Ulianópolis PA, pelo WhatsApp">
+      <div class="clinic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 9h4"/><path d="M12 7v6"/><path d="M9 13h6"/></svg>
+      </div>
+      <div class="clinic-info">
+        <div class="clinic-name">JR Saúde</div>
+        <div class="clinic-location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Ulianópolis · PA
+        </div>
+      </div>
+      <div class="clinic-action">
+        <div class="clinic-phone">(91) 98460-4574</div>
+        <div class="clinic-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6z"/></svg>
+          Agendar
+        </div>
+      </div>
+    </a>
+
+    <a class="clinic-card" href="https://wa.me/5599991305878" target="_blank" rel="noopener" aria-label="Agendar em Porto Medicina Diagnóstica, Açailândia MA, pelo WhatsApp">
+      <div class="clinic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+      </div>
+      <div class="clinic-info">
+        <div class="clinic-name">Porto Medicina Diagnóstica</div>
+        <div class="clinic-location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Açailândia · MA
+        </div>
+      </div>
+      <div class="clinic-action">
+        <div class="clinic-phone">(99) 99130-5878</div>
+        <div class="clinic-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6z"/></svg>
+          Agendar
+        </div>
+      </div>
+    </a>
+
+    <a class="clinic-card" href="https://wa.me/5594996681069" target="_blank" rel="noopener" aria-label="Agendar em Hospital Beneficência, Dom Eliseu PA, pelo WhatsApp">
+      <div class="clinic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h14v13"/><path d="M10 12h4"/><path d="M12 10v4"/><path d="M9 17h6"/></svg>
+      </div>
+      <div class="clinic-info">
+        <div class="clinic-name">Hospital Beneficência</div>
+        <div class="clinic-location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Dom Eliseu · PA
+        </div>
+      </div>
+      <div class="clinic-action">
+        <div class="clinic-phone">(94) 99668-1069</div>
+        <div class="clinic-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6z"/></svg>
+          Agendar
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+    <a class="clinic-card" href="https://wa.me/5594984132452" target="_blank" rel="noopener" aria-label="Agendar em Medclin Clínica Médica, Dom Eliseu PA, pelo WhatsApp">
+      <div class="clinic-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+      </div>
+      <div class="clinic-info">
+        <div class="clinic-name">Medclin – Clínica Médica</div>
+        <div class="clinic-location">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Dom Eliseu · PA
+        </div>
+      </div>
+      <div class="clinic-action">
+        <div class="clinic-phone">(94) 98413-2452</div>
+        <div class="clinic-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6z"/></svg>
+          Agendar
+        </div>
+      </div>
+    </a>
+
+  <!-- SOCIAL — CORRIGIDO: Instagram com link a ser preenchido -->
+  <header class="section-header">
+    <span class="num">iii.</span>
+    <span class="label">Acompanhe &amp; Converse</span>
+    <span class="rule"></span>
+  </header>
+
+  <div class="social-grid">
+    <!-- IMPORTANTE: substituir SEU_USUARIO pelo @ real do Dr. Cláudio no Instagram -->
+    <a class="social-btn btn-ig" href="https://instagram.com/claudioccard" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      Instagram
+    </a>
+    <a class="social-btn btn-wa" href="https://wa.me/5599984892192" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zM12 20.3a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6zm5-6.6c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/>
+      </svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- FOOTER — CORRIGIDO: CRMs adicionados -->
+  <footer class="footer">
+    <div class="crest">Saúde &amp; Cuidado</div>
+    <!-- NOVO: CRMs no rodapé -->
+    <div class="footer-crms">
+      <span>CRM-MA 9452 · RQE 5676</span>
+      <span>·</span>
+      <span>CRM-PA 13800 · RQE 9046</span>
+    </div>
+    <p class="legal">
+      © 2026 Dr. Cláudio Costa Cardoso<br>
+      Conteúdo informativo · não substitui consulta médica
+    </p>
+  </footer>
+
+
+  <!-- MODAL: Selecione o local de atendimento -->
+  <div class="modal-overlay" id="modalAgendamento" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Agendar Consulta</div>
+          <div class="modal-subtitle">Escolha o local de atendimento</div>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+
+        <a class="modal-clinic" href="https://wa.me/5591984604574" target="_blank" rel="noopener">
+          <div class="modal-clinic-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 9h4"/><path d="M12 7v6"/><path d="M9 13h6"/></svg>
+          </div>
+          <div class="modal-clinic-info">
+            <div class="modal-clinic-name">JR Saúde</div>
+            <div class="modal-clinic-city">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Ulianópolis · PA
+            </div>
+            <div class="modal-clinic-phone">(91) 98460-4574</div>
+          </div>
+          <div class="modal-clinic-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6zm5-6.6c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            <span>Agendar</span>
+          </div>
+        </a>
+
+        <a class="modal-clinic" href="https://wa.me/5599991305878" target="_blank" rel="noopener">
+          <div class="modal-clinic-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+          </div>
+          <div class="modal-clinic-info">
+            <div class="modal-clinic-name">Porto Medicina Diagnóstica</div>
+            <div class="modal-clinic-city">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Açailândia · MA
+            </div>
+            <div class="modal-clinic-phone">(99) 99130-5878</div>
+          </div>
+          <div class="modal-clinic-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6zm5-6.6c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            <span>Agendar</span>
+          </div>
+        </a>
+
+        <a class="modal-clinic" href="https://wa.me/5594996681069" target="_blank" rel="noopener">
+          <div class="modal-clinic-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h14v13"/><path d="M10 12h4"/><path d="M12 10v4"/><path d="M9 17h6"/></svg>
+          </div>
+          <div class="modal-clinic-info">
+            <div class="modal-clinic-name">Hospital Beneficência</div>
+            <div class="modal-clinic-city">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Dom Eliseu · PA
+            </div>
+            <div class="modal-clinic-phone">(94) 99668-1069</div>
+          </div>
+          <div class="modal-clinic-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zm-8.5 17a8.8 8.8 0 0 1-4.5-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a8.8 8.8 0 1 1 7 3.6zm5-6.6c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.8.5-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            <span>Agendar</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+
+  // Modal de agendamento
+  const modal = document.getElementById('modalAgendamento');
+  const btnAgendar = document.querySelector('.cta-primary');
+  const btnClose = document.getElementById('modalClose');
+
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (btnAgendar) {
+    btnAgendar.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+  }
+  if (btnClose) btnClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+
+  // Accordion das especialidades
+  document.querySelectorAll('.spec-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      // Fecha todos
+      document.querySelectorAll('.spec-tag').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      // Abre o clicado (se estava fechado)
+      if (!isOpen) btn.setAttribute('aria-expanded', 'true');
+    });
+  });
+</script>
+
+</body>
+</html>
